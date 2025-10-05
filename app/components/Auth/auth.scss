@@ -1,0 +1,213 @@
+.auth {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  background: $color_bg;
+  padding: 24px;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji";
+
+  &__toggle {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  &__card {
+    width: 100%;
+    max-width: 420px;
+    background: $color_surface;
+    border: 1px solid $color_border;
+    border-radius: 20px;
+    box-shadow: $shadow_card;
+    padding: 20px 20px 16px;
+  }
+
+  /* header */
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  &__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    &-icon {
+      width: 28px;
+      height: 28px;
+    }
+
+    &-title {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+  }
+
+  &__logout {
+    border: 1px solid #e3e4ea;
+    background: #fafbff;
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 13px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s, transform 0.05s;
+
+    &:hover {
+      background: #f1f3f9;
+    }
+
+    &:active {
+      transform: translateY(1px);
+    }
+  }
+
+  /* switch */
+  &__switch {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: 1px solid $color_border;
+    border-radius: 12px;
+    overflow: hidden;
+    margin: 8px 0 18px;
+
+    &-btn {
+      text-align: center;
+      padding: 10px 12px;
+      font-size: 14px;
+      cursor: pointer;
+      z-index: 2;
+      user-select: none;
+
+      &--login {
+        color: $color_text;
+      }
+
+      &--register {
+        color: $color_text;
+      }
+    }
+
+    &-indicator {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 50%;
+      background: #f3f6ff;
+      border-right: 1px solid $color_border;
+      transition: transform 0.25s ease;
+      z-index: 1;
+    }
+  }
+
+  /* forms */
+  &__form {
+    display: grid;
+    gap: 12px;
+
+    &--register {
+      display: none;
+    }
+  }
+
+  &__field {
+    display: grid;
+    gap: 6px;
+  }
+
+  &__label {
+    font-size: 13px;
+    color: $color_label;
+  }
+
+  &__input {
+    height: 44px;
+    padding: 0 12px;
+    border: 1px solid $color_input_border;
+    border-radius: 10px;
+    background: #fff;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+
+    &:focus {
+      border-color: $color_focus;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, .15);
+    }
+  }
+
+  &__submit {
+    margin-top: 6px;
+    height: 44px;
+    border: none;
+    border-radius: 10px;
+    background: $color_text;
+    color: #fff;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.05s;
+
+    &:hover {
+      opacity: .92;
+    }
+
+    &:active {
+      transform: translateY(1px);
+    }
+  }
+
+  /* footer */
+  &__footer {
+    margin-top: 14px;
+    display: grid;
+    gap: 6px;
+    text-align: center;
+  }
+
+  &__hint {
+    font-size: 13px;
+    color: $color_muted;
+  }
+
+  &__link {
+    color: $color_text;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  /* responsive */
+  @media (min-width: 480px) {
+    &__card {
+      padding: 24px;
+    }
+    &__brand-title {
+      font-size: 20px;
+    }
+    &__submit {
+      height: 46px;
+    }
+  }
+
+  /* ===== State toggling via sibling selectors ===== */
+  /* Сдвиг индикатора */
+  &__toggle:checked ~ .auth__card .auth__switch-indicator {
+    transform: translateX(100%);
+  }
+
+  /* Переключение форм */
+  &__toggle:checked ~ .auth__card {
+    .auth__form--login {
+      display: none;
+    }
+
+    .auth__form--register {
+      display: grid;
+    }
+  }
+}
